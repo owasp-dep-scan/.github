@@ -1,0 +1,32 @@
+plans/depscan-v7-foundation.md
+  s_87fa2f9f6a1771::t_353afcd0e30c4c 70,80
+plans/depscan-v7-supply-chain.md
+  s_87fa2f9f6a1771::t_db2e01a934c0e6 70
+  s_87fa2f9f6a1771::t_813f774a4f5218 66
+  s_87fa2f9f6a1771::t_353afcd0e30c4c 30,54
+plans/depscan-v7-distribution.md
+  s_87fa2f9f6a1771::t_353afcd0e30c4c 26
+plans/depscan-v7-overview.md
+  s_87fa2f9f6a1771::t_25a02ebba16eeb 37,39-41,43,45,109,123
+  s_87fa2f9f6a1771::t_db2e01a934c0e6 138
+plans/depscan-v7-exploitability.md
+  s_87fa2f9f6a1771::t_353afcd0e30c4c 45,69
+plans/depscan-v7-memory-safety.md
+  s_87fa2f9f6a1771::t_353afcd0e30c4c 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "585f78a10bc15a2e89e71a819caed41a02971099",
+  "prompts": {},
+  "sessions": {
+    "s_87fa2f9f6a1771": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5cba2c8-7bd6-4253-b09a-f543b6a225af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
