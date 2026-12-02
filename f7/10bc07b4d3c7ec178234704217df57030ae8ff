@@ -1,0 +1,24 @@
+plans/blint-memsafe-detectors.md
+  s_4103536ba0bfe0::t_81755684f7113f 39-64,66-69,81,115-143
+  s_4103536ba0bfe0::t_46f44f583a224d 65,144
+plans/blint-memsafe-overview.md
+  s_4103536ba0bfe0::t_2d3192fb4eaa90 65,79-80,117
+plans/blint-memsafe.corpus.json
+  s_4103536ba0bfe0::t_18e2cbc87a7108 7-9,19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f710bc07b4d3c7ec178234704217df57030ae8ff",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
