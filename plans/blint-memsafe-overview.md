@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Epic | EPIC_OVERVIEW. Each plan below has its own epic, a sub-issue of this one. |
+| Epic | https://github.com/owasp-dep-scan/blint/issues/291. Each plan below has its own epic, a sub-issue of this one. |
 | Owner | @prabhu |
 | AI use | Auto: an implementation agent writes each deliverable, a reviewing agent re-runs its claims against the corpus, refactors and opens the pull request, and a maintainer approves |
 | Corpus | [blint-memsafe.corpus.json](blint-memsafe.corpus.json) |
@@ -59,12 +59,12 @@ The structured decoder is the one new dependency ([decisions/0005](decisions/000
 
 | plan | epic | what |
 | --- | --- | --- |
-| [blint-memsafe-foundation.md](blint-memsafe-foundation.md) | EPIC_FOUNDATION | structured decoding, CFG and ABI on every architecture, call naming, debug info, the finding model and SARIF, universal Mach-O |
-| [blint-memsafe-facts.md](blint-memsafe-facts.md) | EPIC_FACTS | build records, per-function mitigation coverage, branch protection and CFI on every ELF, sanitizers and traps in shipped code, PE and Mach-O hardening rules, language breakdown, WebAssembly posture, and the fact errors the probes found |
-| [blint-memsafe-engine.md](blint-memsafe-engine.md) | EPIC_ENGINE | the memory model and value domain, frame objects, the fixed point with call effects, API summaries, function summaries, architecture coverage |
-| [blint-memsafe-detectors.md](blint-memsafe-detectors.md) | EPIC_DETECTORS | the detector families in precision order |
-| [blint-memsafe-formats.md](blint-memsafe-formats.md) | EPIC_FORMATS | WebAssembly, Rust/Go/Swift boundaries, statically linked and stripped code, platform specifics, UEFI modules |
-| [blint-memsafe-evaluation.md](blint-memsafe-evaluation.md) | EPIC_EVALUATION | the corpus in blint, CI gates, precision review on real binaries, budgets, documentation, dep-scan contract and the release |
+| [blint-memsafe-foundation.md](blint-memsafe-foundation.md) | [blint#292](https://github.com/owasp-dep-scan/blint/issues/292) | structured decoding, CFG and ABI on every architecture, call naming, debug info, the finding model and SARIF, universal Mach-O |
+| [blint-memsafe-facts.md](blint-memsafe-facts.md) | [blint#293](https://github.com/owasp-dep-scan/blint/issues/293) | build records, per-function mitigation coverage, branch protection and CFI on every ELF, sanitizers and traps in shipped code, PE and Mach-O hardening rules, language breakdown, WebAssembly posture, and the fact errors the probes found |
+| [blint-memsafe-engine.md](blint-memsafe-engine.md) | [blint#294](https://github.com/owasp-dep-scan/blint/issues/294) | the memory model and value domain, frame objects, the fixed point with call effects, API summaries, function summaries, architecture coverage |
+| [blint-memsafe-detectors.md](blint-memsafe-detectors.md) | [blint#295](https://github.com/owasp-dep-scan/blint/issues/295) | the detector families in precision order |
+| [blint-memsafe-formats.md](blint-memsafe-formats.md) | [blint#296](https://github.com/owasp-dep-scan/blint/issues/296) | WebAssembly, Rust/Go/Swift boundaries, statically linked and stripped code, platform specifics, UEFI modules |
+| [blint-memsafe-evaluation.md](blint-memsafe-evaluation.md) | [blint#297](https://github.com/owasp-dep-scan/blint/issues/297) | the corpus in blint, CI gates, precision review on real binaries, budgets, documentation, dep-scan contract and the release |
 
 All issues are in blint's `v4.2.0` milestone and on the [OWASP dep-scan roadmap](https://github.com/orgs/owasp-dep-scan/projects/1) with Area "Memory safety".
 

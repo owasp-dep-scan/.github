@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Epic | EPIC_FOUNDATION |
+| Epic | https://github.com/owasp-dep-scan/blint/issues/292 |
 | Owner | @prabhu |
 | AI use | Auto |
 | Corpus | [blint-memsafe.corpus.json](blint-memsafe.corpus.json), tiers 1, 1m and 2 |
