@@ -1,0 +1,24 @@
+plans/blint-memsafe-evaluation.md
+  s_4103536ba0bfe0::t_db92084685c736 30
+  s_4103536ba0bfe0::t_e7f7a1a21eb7b1 12,18,24,26,28,32,34
+plans/blint-memsafe-overview.md
+  s_4103536ba0bfe0::t_e7f7a1a21eb7b1 67,113,132
+plans/blint-memsafe.corpus.json
+  s_4103536ba0bfe0::t_e7f7a1a21eb7b1 13,25,37,49,61,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ca4fd6d251ba26cb5b175866055c64f43ed1314",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
