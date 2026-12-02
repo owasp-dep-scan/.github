@@ -94,7 +94,7 @@ Every deliverable is gated by blint's tests and, where it changes analysis resul
 4. Recall is reported, per CWE and per `needs` capability, but never traded for precision.
 5. When the scorer is wrong, fix the scorer, never the product to fit it.
 
-Each pull request that changes analysis results states the before and after numbers of the corpus gates for the formats and architectures it touches, from `tests/scripts/memsafe_score.py` (evaluation D1), and lists every new finding on a precision arm with a one-line verdict.
+Corpus runs happen on the maintainers' laptop or Mac mini when needed, never in CI, and favour quick iterations: one build or the subset while working, the full corpus only for a default-on proposal, at the end of an epic and before the 4.2.0 release. Each pull request that changes analysis results states the before and after numbers of the corpus gates for the formats and architectures it touches, from `tests/scripts/memsafe_score.py` (evaluation D1), and lists every new finding on a precision arm with a one-line verdict.
 
 ## How agents pick up work
 
@@ -102,7 +102,7 @@ Each deliverable is a sub-issue of its plan's epic. Issues ready for an agent ha
 
 blint-specific rules for agents, in addition to blint's `AGENTS.md`:
 
-- Iterate on the smallest input that shows the behaviour: one fixture, one architecture, one test module with `--no-cov`, under `timeout`. Run the full suite and the full corpus once, at the end.
+- Iterate on the smallest input that shows the behaviour: one fixture, one architecture, one test module with `--no-cov`, under `timeout`. Run the full test suite once, at the end, and the full corpus only when the issue asks for it.
 - Write the negative control before the detector. A detector without a correct look-alike in the corpus that it stays silent on is not reviewable.
 - No rule decides from a function's name. Behaviour comes from imports, symbols that name library functions, API summaries, inferred function summaries and debug information.
 - Keep intermediate analysis state out of the metadata JSON; `--disassemble` output is already 24 to 26 MB for 1 to 1.5 MB inputs.
