@@ -62,7 +62,7 @@ The structured decoder is the one new dependency ([decisions/0005](decisions/000
 | [blint-memsafe-foundation.md](blint-memsafe-foundation.md) | [blint#292](https://github.com/owasp-dep-scan/blint/issues/292) | structured decoding, CFG and ABI on every architecture, call naming, debug info, the finding model and SARIF, universal Mach-O |
 | [blint-memsafe-facts.md](blint-memsafe-facts.md) | [blint#293](https://github.com/owasp-dep-scan/blint/issues/293) | build records, per-function mitigation coverage, branch protection and CFI on every ELF, sanitizers and traps in shipped code, PE and Mach-O hardening rules, language breakdown, WebAssembly posture, and the fact errors the probes found |
 | [blint-memsafe-engine.md](blint-memsafe-engine.md) | [blint#294](https://github.com/owasp-dep-scan/blint/issues/294) | the memory model and value domain, frame objects, the fixed point with call effects, API summaries, function summaries, architecture coverage |
-| [blint-memsafe-detectors.md](blint-memsafe-detectors.md) | [blint#295](https://github.com/owasp-dep-scan/blint/issues/295) | the detector families in precision order |
+| [blint-memsafe-detectors.md](blint-memsafe-detectors.md) | [blint#295](https://github.com/owasp-dep-scan/blint/issues/295) | the detector families in precision order, and their coverage against ten other analysers |
 | [blint-memsafe-formats.md](blint-memsafe-formats.md) | [blint#296](https://github.com/owasp-dep-scan/blint/issues/296) | WebAssembly, Rust/Go/Swift boundaries, statically linked and stripped code, platform specifics, UEFI modules |
 | [blint-memsafe-evaluation.md](blint-memsafe-evaluation.md) | [blint#297](https://github.com/owasp-dep-scan/blint/issues/297) | the corpus in blint, CI gates, precision review on real binaries, budgets, documentation, dep-scan contract and the release |
 
@@ -76,8 +76,8 @@ wave 0  evaluation D1 (corpus and scorer in blint) | foundation D6 (finding mode
 wave 1  facts D1-D5 | foundation D1 (decoder) | foundation D3 (call naming) | foundation D2 for x86-64 and AArch64
 wave 2  engine D1-D4 on x86-64 and AArch64 | foundation D2 and D4 for i386 and ARM32 | facts D6-D7 | foundation D7
 wave 3  detectors D1, D2, D4 | engine D5 | formats D2 | evaluation D2 (gates)
-wave 4  detectors D3, D5, D7 | engine D6 (i386, ARM32, then RISC-V, MIPS, PowerPC) | formats D3, D4
-wave 5  detectors D6 | formats D1 (WebAssembly) | evaluation D3, D4
+wave 4  detectors D3, D5, D7, D8, D9, D10 | engine D6 (i386, ARM32, then RISC-V, MIPS, PowerPC) | formats D3, D4
+wave 5  detectors D6, D11, D12 | formats D1 (WebAssembly) | evaluation D3, D4
 wave 6  evaluation D5 (documentation, dep-scan contract, blint 4.2.0)
 later   formats D5 (UEFI modules, after blint#264)
 ```
@@ -114,7 +114,7 @@ The ground truth lives outside blint's git history, described by [blint-memsafe.
 
 | Tier | Content | Labels |
 | --- | --- | --- |
-| 1 | 57 hand-written C and C++ fixtures (49 from the atom and chen memory-safety corpus and 8 binary-shaped ones) built by zig, GCC 14, Xcode clang and the Android NDK for 26 targets at `-O0` and `-O2`, plus a hardened `-O2` build for 7 targets: 3,294 binaries and a stripped twin of each | `@expect`/`@nofinding` lines carried to addresses through each build's DWARF; labels the optimiser removed are marked absent |
+| 1 | 61 hand-written C and C++ fixtures (49 from the atom and chen memory-safety corpus and 12 binary-shaped ones) built by zig, GCC 14, Xcode clang and the Android NDK for 26 targets at `-O0` and `-O2`, plus a hardened `-O2` build for 7 targets: 3,530 binaries and a stripped twin of each | `@expect`/`@nofinding` lines carried to addresses through each build's DWARF; labels the optimiser removed are marked absent |
 | 1m | one probe program built 219 ways, once per mitigation setting | facts observed with LLVM's tools, beside the flags that asked for them |
 | 1l | Rust and Go fixtures (FFI copies, raw-pointer writes, cgo), 17 builds for Linux, Windows, macOS and WebAssembly, optimised and unoptimised | as tier 1 |
 | 2 | a stratified sample of NIST Juliet C/C++ 1.3: 468 single-file cases over 20 CWEs, without the cases the SARD 1.3.1 errata and the Frama-C SATE VI patches correct, built for 12 targets at `-O0` and `-O2` (11,232 binaries) | `bad` and `good` functions |
