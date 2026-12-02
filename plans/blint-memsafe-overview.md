@@ -64,7 +64,7 @@ The structured decoder is the one new dependency ([decisions/0005](decisions/000
 | [blint-memsafe-engine.md](blint-memsafe-engine.md) | [blint#294](https://github.com/owasp-dep-scan/blint/issues/294) | the memory model and value domain, frame objects, the fixed point with call effects, API summaries, function summaries, architecture coverage |
 | [blint-memsafe-detectors.md](blint-memsafe-detectors.md) | [blint#295](https://github.com/owasp-dep-scan/blint/issues/295) | the detector families in precision order, and their coverage against ten other analysers |
 | [blint-memsafe-formats.md](blint-memsafe-formats.md) | [blint#296](https://github.com/owasp-dep-scan/blint/issues/296) | WebAssembly, Rust/Go/Swift boundaries, statically linked and stripped code, platform specifics, UEFI modules |
-| [blint-memsafe-evaluation.md](blint-memsafe-evaluation.md) | [blint#297](https://github.com/owasp-dep-scan/blint/issues/297) | the corpus in blint, CI gates, precision review on real binaries, budgets, documentation, dep-scan contract and the release |
+| [blint-memsafe-evaluation.md](blint-memsafe-evaluation.md) | [blint#297](https://github.com/owasp-dep-scan/blint/issues/297) | the corpus in blint, corpus gates, precision review on real binaries, budgets, documentation, dep-scan contract and the release |
 
 All issues are in blint's `v4.2.0` milestone and on the [OWASP dep-scan roadmap](https://github.com/orgs/owasp-dep-scan/projects/1) with Area "Memory safety".
 
@@ -110,7 +110,7 @@ blint-specific rules for agents, in addition to blint's `AGENTS.md`:
 
 ## Corpus
 
-The ground truth lives outside blint's git history, described by [blint-memsafe.corpus.json](blint-memsafe.corpus.json), and is published as an OCI artifact on GHCR (evaluation D1). It has six tiers:
+The ground truth lives outside blint's git history, described by [blint-memsafe.corpus.json](blint-memsafe.corpus.json). It is a local checkout that maintainers build with its own scripts and is not published; blint's tests carry a small tier-1 subset (evaluation D1). It has six tiers:
 
 | Tier | Content | Labels |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Scores come from one scorer for all tiers. It maps a finding's address to source
 - **Text and structure disagree.** Two decoders (nyxstone for listings, capstone for the engine) can disagree on instruction boundaries in data-in-code regions. The engine uses capstone throughout a function and records a decoder disagreement as not assessed.
 - **Cost on large binaries.** Function-level budgets and a per-binary budget bound the work, and the evaluation plan measures that the budgets hold on large real binaries without timing runs.
 - **Statically linked, stripped code** has no import names, so API summaries do not apply until the library functions are identified (formats D3). Until then those binaries get facts and only the findings that need no API knowledge.
-- **Licences of corpus builds.** Binaries built against the Apple SDK and the Android NDK are for local measurement and are not published until their terms are checked; the OCI artifact carries the zig and GCC builds.
+- **Licences of corpus builds.** The full corpus is for local measurement and is not redistributed. The subset in blint's tests holds the project's own fixtures with the runtime pieces zig and Xcode link into them, as its README lists.
 
 ## Research behind these plans
 

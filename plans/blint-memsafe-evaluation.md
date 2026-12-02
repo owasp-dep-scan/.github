@@ -9,29 +9,29 @@
 
 ## Why
 
-A memory-safety detector is only as trustworthy as the measurement behind it. The research found that published binary analysers are often evaluated on ground truth with known errors (Arbiter found 190 Juliet cases whose labels were wrong), with dangerous-function reports counted as defects, or on a few hand-picked real programs. These plans set a precision bar ([decisions/0006](decisions/0006-blint-memsafe-precision-first.md)) and need the measurement to hold it: labelled binaries for every format and architecture blint claims, a scorer that maps findings in stripped binaries back to source lines, gates in CI, and hand-read samples of findings on real binaries.
+A memory-safety detector is only as trustworthy as the measurement behind it. The research found that published binary analysers are often evaluated on ground truth with known errors (Arbiter found 190 Juliet cases whose labels were wrong), with dangerous-function reports counted as defects, or on a few hand-picked real programs. These plans set a precision bar ([decisions/0006](decisions/0006-blint-memsafe-precision-first.md)) and need the measurement to hold it: labelled binaries for every format and architecture blint claims, a scorer that maps findings in stripped binaries back to source lines, gates that a change is checked against before it merges, and hand-read samples of findings on real binaries.
 
 The corpus that feeds this was built for these plans and is described in [the overview](blint-memsafe-overview.md#corpus) and in [blint-memsafe.corpus.json](blint-memsafe.corpus.json). Two properties of it matter for every gate. Its labels are carried to machine addresses through each build's own line table, including inlined calls, and a label the optimiser removed is marked absent rather than counted as missed. And a scorer self-test (a perfect detector built from the truth itself must score 100% recall and precision, and one finding per negative line must be counted as a negative-control hit) passes on every build.
 
 ## Scope
 
-The corpus inside blint's tests and as a published artifact, the scorer, the CI gates, precision review on real binaries, budgets on large binaries, documentation, the contract dep-scan reads, and the release.
+The corpus subset inside blint's tests, the scorer, the corpus gates, precision review on real binaries, budgets on large binaries, documentation, the contract dep-scan reads, and the release.
 
 ## Deliverables
 
 ### D1. The corpus and scorer in blint
 
-Add a small tier-1 subset to blint's tests: the `src/binary` fixtures and the C fixtures their rules need, for x86-64, AArch64, ARM32 and i386 (ELF), x86-64 PE, arm64 Mach-O and wasm32, at `-O0` and `-O2`, stripped and unstripped, with their truth files, under `tests/data/memory-safety/` (a few MB, as the existing `tests/data/elf-memory-safety/` is), plus the sources and the build script so anyone can rebuild them. Add the scorer as `tests/scripts/memsafe_score.py`, with its self-test, and a `pytest` marker for corpus tests.
+Add a small tier-1 subset to blint's tests: the `src/binary` fixtures and the C fixtures their rules need, for x86-64 and AArch64 ELF, x86-64 PE, arm64 Mach-O and wasm32, at `-O0` and `-O2`, stripped and unstripped, with their truth files, under `tests/data/memory-safety/` (about 10 MB, so some fixture and level combinations are left out and the build script's `--full` option builds them), plus the sources and the build script so anyone can rebuild them. Add the scorer as `tests/scripts/memsafe_score.py`, with its self-test, and a `pytest` marker for corpus tests.
 
-Publish the full corpus (tiers 1, 1m, 1l, 2 and 3, the zig and GCC builds; not the Apple SDK and NDK builds until their terms are checked) as a versioned OCI artifact on GHCR with ORAS, and record each version's digest in [blint-memsafe.corpus.json](blint-memsafe.corpus.json). CI pulls it by digest; it is never cached with `actions/cache`.
+The corpus tests are not part of CI: they run when `BLINT_MEMSAFE_CORPUS_TESTS=1` is set, on the machine of whoever changes an analysis. The full corpus is not published. It stays a local checkout that maintainers build with its own scripts, described by [blint-memsafe.corpus.json](blint-memsafe.corpus.json); i386 and ARM32 ELF, and every other target the subset leaves out, are measured there.
 
-Done when `pytest -m memsafe_corpus` runs the scorer self-test and the subset on every CI platform, including Windows, when the artifact can be pulled and verified by digest, and when the corpus README in the artifact says how to rebuild every tier.
+Done when `BLINT_MEMSAFE_CORPUS_TESTS=1 pytest -m memsafe_corpus` runs the scorer self-test and checks the subset, the scorer runs on Windows paths, and the build script rebuilds the subset with the same line tables.
 
-### D2. CI gates and baselines
+### D2. Corpus gates and baselines
 
-Run blint with `--memory-safety` over the corpus in CI and compare with a committed baseline per rule, format, architecture, optimisation level and stripped or not: labels found, labels missed, findings, negative-control hits, and functions not assessed. A pull request fails on any negative-control hit, on a fall in a default-on rule's precision below 90%, and on a fall in recall or a rise in not-assessed functions beyond what its description explains. The full corpus runs nightly and on release branches; the subset runs on every pull request. The baseline is updated only in the pull request that explains the change, in the style of the existing callgraph KPI baseline (`tests/scripts/callgraph_kpi_baseline.py`).
+Add a gate script that runs blint with `--memory-safety` over the subset, or over a local checkout of the full corpus, and compares the result with a committed baseline per rule, format, architecture, optimisation level and stripped or not: labels found, labels missed, findings, negative-control hits, and functions not assessed. It exits non-zero on any negative-control hit, on a fall in a default-on rule's precision below 90%, and on a fall in recall or a rise in not-assessed functions. The gate does not run in CI. Every pull request that changes memory-safety analysis runs it locally on the subset and on the full corpus and puts the before and after numbers in its description. The baseline is updated only in the pull request that explains the change, in the style of the existing callgraph KPI baseline (`tests/scripts/callgraph_kpi_baseline.py`).
 
-Done when the gate job runs on pull requests and nightly, a deliberately broken detector (a test-only rule that fires on every `memcpy`) fails it on the negative controls, and the baseline file documents every field.
+Done when the gate script runs on the subset and on the full corpus, a deliberately broken detector (a test-only rule that fires on every `memcpy`) fails it on the negative controls, and the baseline file documents every field.
 
 ### D3. Precision review on real binaries
 
