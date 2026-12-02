@@ -36,6 +36,37 @@ Rules over the engine's facts ([blint-memsafe-engine.md](blint-memsafe-engine.md
 | `BLINT-MS-IDX-001` | A store or load at a frame or data object with an index whose value range exceeds the object | 129, 787, 125 | medium |
 | `BLINT-MS-IDX-002` | A loop whose bound lets the index reach one past the object | 193 | low |
 | `BLINT-MS-STACK-001` | `alloca` or a variable-length array sized by a parameter or input with no upper bound on the path | 789, 770 | medium |
+| `BLINT-MS-API-002` | A call to a function on the Microsoft SDL banned list (`banned.h`, required and recommended tiers kept apart); a review, counted apart from detector precision | 676 | info |
+| `BLINT-MS-STR-001` | An allocation sized by a string's length with no room for the terminator, that then receives a copy of the same string | 131 | high |
+| `BLINT-MS-STR-002` | A buffer filled by a call that does not guarantee termination (`strncpy` with the whole size, `read`, `recv`, `readlink`) and then used as a string with no terminating store in between | 170 | medium |
+| `BLINT-MS-SIZE-001` | A size equal to the pointer width given to a copy, fill or allocation whose destination is proven larger than a pointer | 467 | medium |
+| `BLINT-MS-COPY-005` | A copy or formatted write whose source and destination overlap in one object, for functions whose contract forbids it (`memcpy`, `strcpy`, `sprintf(buf, "%s", buf)`) | 475 | high |
+| `BLINT-MS-RET-001` | The result of `snprintf` used as an offset or remaining size without a comparison with the buffer size | 787 | high |
+| `BLINT-MS-RET-002` | The result of `read`, `recv`, `readlink` or `fread` used as a length, index or offset without a check for failure or a full buffer | 252 | medium |
+| `BLINT-MS-UNINIT-001` | A frame slot read before any store to it on every path, when its address never escapes before the read | 457, 908 | low |
+| `BLINT-MS-UNINIT-002` | An output argument of `sscanf` or `scanf` read when the call's result was never tested | 457 | medium |
+| `BLINT-MS-NULL-002` | The result of a library function that returns NULL on failure (`getenv`, `fopen`, `strdup`, `strchr`, `realpath`, `dlopen`) used before a comparison with zero | 690 | medium |
+| `BLINT-MS-NULL-003` | The result of `mmap` compared with NULL instead of `MAP_FAILED` and then used | 253 | high |
+| `BLINT-MS-STACK-002` | A frame address returned, stored outside the frame, or passed to `putenv` | 562, 825 | high |
+| `BLINT-MS-STACK-003` | A dynamic stack allocation inside a loop whose stack pointer is not restored on each iteration | 770 | high |
+| `BLINT-MS-FD-001` | A `FILE` used or closed again after `fclose` on every path | 416, 415 | high |
+| `BLINT-MS-FD-002` | A descriptor used or closed again after `close` on every path | 672, 1341 | medium |
+| `BLINT-MS-HEAP-007` | A `realloc` whose size can be zero, after which the old pointer is still used or freed | 416, 415 | medium |
+| `BLINT-MS-HEAP-008` | An allocation result discarded, or (off by default) an allocation that reaches no store, return, call or free on some path to a return | 401 | high for the discarded result, low otherwise |
+| `BLINT-MS-IDX-003` | A load or store at an offset at or past the constant size of the heap allocation its pointer came from | 122, 787, 125 | high |
+| `BLINT-MS-IDX-004` | A signed index from input or a return value checked only from above before it addresses an object | 129, 839 | medium |
+| `BLINT-MS-INT-004` | A heap allocation size derived from input with no upper bound on the path | 789 | medium |
+| `BLINT-MS-FMT-002` | A printf-style call with a constant format that needs more arguments than the call sets up | 685 | low |
+| `BLINT-MS-PTR-001` | A load, store or indirect call whose address was read from input without a check against a known object | 822 | low |
+| `BLINT-MS-PTR-002` | A subtraction of pointers into different objects whose result is used as a length or index | 469 | medium |
+
+## Coverage against other analysers
+
+The rule list was checked against the memory-safety checks of ten other analysers, read from their public documentation and check lists and described here in blint's own terms: no code, rule text or test data was taken from them. They are [cwe_checker](https://github.com/fkie-cad/cwe_checker), [BinAbsInspector](https://github.com/KeenSecurityLab/BinAbsInspector), the [BAP toolkit](https://github.com/BinaryAnalysisPlatform/bap-toolkit) with its Primus checks and Saluki, [Arbiter](https://github.com/jkrshnmenon/arbiter), the [Clang Static Analyzer](https://clang.llvm.org/docs/analyzer/checkers.html), [GCC -fanalyzer](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html), the [CodeQL C/C++ queries](https://github.com/github/codeql/tree/main/cpp/ql/src/Security/CWE), [cppcheck](https://github.com/danmar/cppcheck), the Microsoft SDL banned functions list ([banned.h](https://github.com/x509cert/banned/blob/master/banned.h)) and [BinSkim](https://github.com/microsoft/binskim/blob/main/docs/BinSkimRules.md). The four binary analysers are the direct comparison; the source analysers show which defect classes are common enough to have a dedicated check, and their binary-visible subset was kept.
+
+Of 224 checks (closely related checks of one tool counted once), 51 were covered by the first rule list, 73 partly and 95 not at all; 5 are mitigation checks that belong to [the facts plan](blint-memsafe-facts.md). The rules from `BLINT-MS-API-002` down in the table above close 58 of the 95. The other 37 are left out: they need source types or macros that a binary does not keep (`sizeof` on an array parameter, signed shifts in source types), they are not memory safety (TOCTOU, `chroot`, `umask`, command injection), or their outcome cannot be decided from code alone (whether a removed `memset` cleared a secret, which compilers are allowed to remove; a NULL check after a dereference, which the optimiser deletes). The largest gap against cwe_checker, BinAbsInspector and GCC was a constant offset past a constant heap allocation, now `BLINT-MS-IDX-003`. `BLINT-MS-NULL-003` has no equivalent in any of the ten.
+
+Where a tool has an equivalent check, its findings on the corpus may be used to cross-check blint's during review, never as ground truth.
 
 ## Deliverables
 
@@ -47,7 +78,7 @@ Done when, on tier 1, the labelled `stack-buffer-overflow` and `size-exceeds-buf
 
 ### D2. Unbounded copies and dangerous APIs
 
-`BLINT-MS-COPY-003`, `BLINT-MS-COPY-004` and `BLINT-MS-API-001`. A copy from a source whose length is a constant string that fits the destination is not reported (`strcpy(buf, "fits")`). `BLINT-MS-API-001` is a review and its results are excluded from detector precision.
+`BLINT-MS-COPY-003`, `BLINT-MS-COPY-004`, `BLINT-MS-API-001` and `BLINT-MS-API-002`. A copy from a source whose length is a constant string that fits the destination is not reported (`strcpy(buf, "fits")`). `BLINT-MS-API-001` and `BLINT-MS-API-002` are reviews and their results are excluded from detector precision; the banned-list review keeps Microsoft's required and recommended tiers apart and names the list's version.
 
 Done when the labelled unbounded-copy cases in `bin01_libc_call_sizes.c`, the Rust `bad_ffi_strcpy` and the Go cgo `copy_name` are found, `good_strcpy_literal` stays silent, and precision on Juliet CWE-121 and CWE-122 (the `strcpy`, `strcat` and `sprintf` functional variants) is reported separately from the other copy rules.
 
@@ -80,6 +111,36 @@ Done when the labelled cases in `bin03_integer_sizes.c`, `bin05_index_bounds.c` 
 Report the families above when the defect crosses a function boundary through a summary: a copy wrapper called with a length larger than the caller's buffer, a free through a destroy function followed by a use, a format passed through a logging wrapper, an allocation wrapper whose result is used unchecked. The trace names both functions.
 
 Done when the `needs=interproc` labels in `src/binary` and the destroy-function, scope-cleanup and reference-release fixtures in `src/c` that are present in a build are found, their good twins stay silent, and the per-capability scores (`tools/score.py --by needs`) are recorded.
+
+### D8. Strings, sizes and overlapping copies
+
+`BLINT-MS-STR-001`, `BLINT-MS-STR-002`, `BLINT-MS-SIZE-001` and `BLINT-MS-COPY-005`. They read the same call models and extents as D1. `BLINT-MS-SIZE-001` fires only when the destination is proven larger than a pointer, because copying one pointer or one 64-bit value is the common correct use of the same constant. `BLINT-MS-STR-002` accepts termination by a store of zero, by a zeroing `memset` or initialiser before the fill, and by a function summarised as terminating its argument.
+
+Done when the labelled cases in `src/binary/bin09_sizes_and_termination.c` and the overlapping `sprintf` in `bin12_contracts_and_input.c` are found where present, `good_clear_pointer_slot`, `good_strncpy_terminated`, `good_read_terminated`, `good_strlen_plus_one` and `good_overlapping_memmove` stay silent, and precision on tiers 1 and 2 meets decisions/0006.
+
+### D9. Return values and library contracts
+
+`BLINT-MS-RET-001`, `BLINT-MS-RET-002`, `BLINT-MS-UNINIT-002`, `BLINT-MS-NULL-002`, `BLINT-MS-NULL-003` and `BLINT-MS-FMT-002`. The return contracts (which value means failure, which result can equal the buffer size, which functions return NULL) come from the API summaries (engine D4). A check counts when the result itself, or a value derived from it without loss, is compared on the path; a check inside a function summarised as validating its argument counts too. `BLINT-MS-FMT-002` counts only argument registers and stack slots written in the call's own block, and treats anything ambiguous as no finding.
+
+Done when the labelled cases in `bin10_returns_and_lifetimes.c` (the `read` and `snprintf` results) and `bin12_contracts_and_input.c` (`sscanf`, `getenv`, `mmap`, the short format) are found where present, every good twin stays silent, and precision on Juliet CWE-252, CWE-690 and CWE-685 cases in the sample is recorded.
+
+### D10. Stack lifetimes and uninitialised reads
+
+`BLINT-MS-STACK-002`, `BLINT-MS-STACK-003` and `BLINT-MS-UNINIT-001`. A frame address that reaches the return register, a store whose address is not in the frame, or the argument of `putenv` is an escape; a frame address passed to a callee that a summary shows does not keep it is not. `BLINT-MS-STACK-003` tells `alloca` in a loop from a variable-length array by the stack pointer restore on the loop's back edge. `BLINT-MS-UNINIT-001` covers scalar frame slots whose address never escapes before the read, ships disabled, and is measured before any change to that.
+
+Done when `bad_return_stack_buffer`, `bad_store_stack_address`, `bad_putenv_stack`, `bad_alloca_in_loop` and `bad_uninitialised_read` are found where present, their good twins (including `good_putenv_heap` and the variable-length arrays in `bin06_wrappers_alloca.c`) stay silent, and precision on Juliet CWE-457 and the `src/c/cwe562_return_stack_address.c` fixture is recorded.
+
+### D11. Files, descriptors, `realloc` and leaks
+
+`BLINT-MS-FD-001`, `BLINT-MS-FD-002`, `BLINT-MS-HEAP-007` and `BLINT-MS-HEAP-008`. These reuse D3's must-analysis with other resource pairs: `fopen`/`fclose` (a double `fclose` is a double free inside the C library), `open`/`socket`/`close` for descriptors, and `realloc` with a size whose range includes zero. `BLINT-MS-FD-002` is reported at a lower severity, because a reused descriptor number usually means an operation on the wrong file rather than memory corruption. `BLINT-MS-HEAP-008` reports a discarded allocation result by default; the general leak ships disabled.
+
+Done when the labelled cases in `bin11_descriptors_and_pointers.c` and `bin12_contracts_and_input.c` (use and double close of a `FILE` and a descriptor, `realloc` to zero, the discarded and the leaked allocation) are found where present, `good_read_then_close`, `good_close_once`, `good_fprintf_before_fclose`, `good_free_on_error` and `good_returned_allocation` stay silent, and precision on Juliet CWE-401, CWE-415 and CWE-416 is not lowered by the new pairs.
+
+### D12. Heap bounds and values from input
+
+`BLINT-MS-IDX-003`, `BLINT-MS-IDX-004`, `BLINT-MS-INT-004`, `BLINT-MS-PTR-001` and `BLINT-MS-PTR-002`. `BLINT-MS-IDX-003` applies `BLINT-MS-IDX-001` to heap objects whose size the allocation call makes constant or bounded. The others need the engine's input-source flag (engine D1): a value is from input when it comes from the bytes a `read`, `recv` or `fread` filled, or from a parameter of an exported function, through loads, shifts, byte swaps and arithmetic. `BLINT-MS-PTR-001` must stay silent on code that turns an input offset into a pointer after checking it against an object, and ships disabled until measured.
+
+Done when `bad_constant_offset_past_heap`, `bad_size_from_input`, `bad_pointer_from_input` and the signed-index cases in `bin05_index_bounds.c` are found where present, `good_constant_offset_in_heap`, `good_size_from_input_bounded` and `good_offset_from_input` stay silent, and precision on Juliet CWE-122, CWE-129 and CWE-789 and on the tier-3 CVE pairs (fixed builds silent) is recorded.
 
 ## Risks and open questions
 
