@@ -1,0 +1,208 @@
+{
+  "plan": "blint-memsafe-overview.md",
+  "items": [
+    {
+      "name": "blint-memsafe-corpus-sources",
+      "description": "Fixture sources (tiers 1, 1m, 1l and the generated Juliet sample), the build matrix, the GCC image definition and the tools that build, derive truth and score: tools/build.py, truth.py, score.py, selftest.py, build_mitigations.py, build_lang.py, juliet.py, cve_pairs.py, arms.py, compare_facts.py",
+      "source": "local corpus repository, commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e; sha256 over git archive --format=tar <commit> src configs tools",
+      "sha256": "a86fd4d51a4279862a2b562367c088e36b68473935ee48790a7873702ab7d535",
+      "sizeBytes": 4116480,
+      "license": "Apache-2.0 for files written for the corpus; src/c/ffmpeg-shapes and src/c/xorg-shapes are short reproductions written from upstream fixes; src/juliet is CC0-1.0 (NIST SARD Juliet 1.3)",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "truth-tier1",
+      "description": "Index of the tier-1 and tier-2 truth files (manifests/truth), one per build, derived from DWARF by tools/truth.py: 3,294 tier-1 binaries over 59 builds and 11,232 Juliet binaries over 24 builds, each with a stripped twin",
+      "source": "manifests/truth-index.json at local corpus commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e",
+      "sha256": "2f77230898f91b66595041a18dad3d130aef4f34feaf813a8deadf3cd47df254",
+      "sizeBytes": 6798290,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "mitigation-facts",
+      "description": "Tier 1m: 219 probe builds (217 built) with the facts observed by llvm-readelf, llvm-readobj, llvm-nm, llvm-objdump, llvm-pdbutil and codesign, beside the intended facts",
+      "source": "manifests/mitigations.json at local corpus commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e",
+      "sha256": "6f3444a4e32c79ddb1bf1d7eb234f138a358bf0592432bddb3fd406cb73c2a1f",
+      "sizeBytes": 255384,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "juliet-sample",
+      "description": "Tier 2: 468 single-file Juliet C/C++ 1.3 cases over 20 CWEs with the SHA-256 of each file; cases in the SARD 1.3.1 errata and the Frama-C SATE VI patches are excluded (configs/juliet-errata.json)",
+      "source": "configs/juliet-sample.json at local corpus commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e",
+      "sha256": "a98ff36f7ae7d7e935a62ca1fb6ae51833d1e34e2fbb26de1b886f71e718a933",
+      "sizeBytes": 272207,
+      "license": "CC0-1.0",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "cve-pairs",
+      "description": "Tier 3: ten CVEs in nine C libraries built at the vulnerable and the fixed commit for 7 targets at -O0 and -O2 (280 builds), with lines derived from the fix diff and the sources each CVE was verified against",
+      "source": "manifests/cve-pairs.json at local corpus commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e",
+      "sha256": "4e39bacd142925edd04d8959b412dc445f96eac7c8e9e45812842a941945bd38",
+      "sizeBytes": 65279,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "precision-arms",
+      "description": "Tier 4: 63 packages (1,116 binaries, 364 MB downloaded) from Debian trixie with dbgsym (amd64, arm64, armhf, riscv64, ppc64el), Alpine 3.24 with -dbg, Fedora 43 coreutils with debuginfo, Git for Windows with PDBs, curl and SQLite Windows DLLs, and Homebrew bottles; each with URL, digest and licence",
+      "source": "manifests/arms.json at local corpus commit a225f0493fc25dae7ea4a2c55a2a03d48330a66e",
+      "sha256": "1146613040c88caa8932646174d1449827f362990e19b323c7ac9156dd705b5e",
+      "sizeBytes": 72207,
+      "license": "Apache-2.0 (manifest); packages under their own licences, listed per entry",
+      "storage": {
+        "kind": "oci",
+        "location": "ghcr.io/owasp-dep-scan/blint-memsafe-corpus (published by blint-memsafe-evaluation.md D1; not yet pushed)"
+      }
+    },
+    {
+      "name": "juliet-upstream",
+      "description": "NIST SARD Juliet C/C++ 1.3 with a CMake build, the source of the tier-2 sample",
+      "source": "github.com/arichardson/juliet-test-suite-c, commit f88433e3443648a17671398797a04ea1f8e1a274; the per-file digests of the sampled cases are in configs/juliet-sample.json",
+      "sha256": "a98ff36f7ae7d7e935a62ca1fb6ae51833d1e34e2fbb26de1b886f71e718a933",
+      "license": "CC0-1.0 (public domain in the United States)",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/arichardson/juliet-test-suite-c"
+      }
+    },
+    {
+      "name": "zlib-CVE-2022-37434",
+      "description": "CVE-2022-37434 (CWE-787) in inflate: inflate() copies a gzip header extra field into head->extra at offset state->length without checking it against extra_max.",
+      "source": "https://github.com/madler/zlib.git, vulnerable commit b8bd09801f4a2c224655e14edffc5793943a33d2, fixed commit eff308af425b67093bab25f80f1ae950166bece1; sha256 over git archive --format=tar <vulnerable commit> of the translation units inflate.c, inftrees.c, inffast.c, zutil.c, adler32.c, crc32.c",
+      "sha256": "343fa164c05efd76a0dadb5b9027527fc8ed66b49c9358747ed781b39a83d320",
+      "sizeBytes": 143360,
+      "license": "Zlib",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/madler/zlib"
+      }
+    },
+    {
+      "name": "lz4-CVE-2021-3520",
+      "description": "CVE-2021-3520 (CWE-190) in LZ4_decompress_generic: A negative outputSize reaches LZ4_decompress_generic(), whose length arithmetic then produces a negative memmove() size.",
+      "source": "https://github.com/lz4/lz4.git, vulnerable commit 1d58f77818f2ac8c18e89a884826c9fa8acba295, fixed commit 8301a21773ef61656225e264f4f06ae14462bca7; sha256 over git archive --format=tar <vulnerable commit> of the translation units lib/lz4.c",
+      "sha256": "737b22df1f00207b9df9ed94e5924a6f26be2fbdd63b345d5c63a766ac1c18d0",
+      "sizeBytes": 112640,
+      "license": "BSD-2-Clause",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/lz4/lz4"
+      }
+    },
+    {
+      "name": "expat-CVE-2022-25315",
+      "description": "CVE-2022-25315 (CWE-190) in storeRawNames: storeRawNames() adds nameLen to the rounded raw name length in int arithmetic; the sum wraps and the later memcpy writes past the reallocated buffer.",
+      "source": "https://github.com/libexpat/libexpat.git, vulnerable commit 81b89678e200820271b72cacdd45fb5868855765, fixed commit eb0362808b4f9f1e2345a0cf203b8cc196d776d9; sha256 over git archive --format=tar <vulnerable commit> of the translation units expat/lib/xmlparse.c, expat/lib/xmlrole.c, expat/lib/xmltok.c",
+      "sha256": "cdda3985aaba1370ded47a910669d301326a993bab598446023fb11aa9850dc0",
+      "sizeBytes": 378880,
+      "license": "MIT",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/libexpat/libexpat"
+      }
+    },
+    {
+      "name": "openssl-CVE-2022-3602",
+      "description": "CVE-2022-3602 (CWE-787) in ossl_punycode_decode: The punycode decoder's length check is off by one (> instead of >=), so one more 4-byte code point is written past the output buffer, which ossl_a2ulabel() keeps on the stack.",
+      "source": "https://github.com/openssl/openssl.git, vulnerable commit 4bae06d47ae26b37a948d31f11884e1813f6d669, fixed commit fe3b639dc19b325846f4f6801f2f4604f56e3de3; sha256 over git archive --format=tar <vulnerable commit> of the translation units crypto/punycode.c",
+      "sha256": "c2e172f5b128e5d968c4e5821c74d019646c5fd4282a1fc96554b2e12f4fa039",
+      "sizeBytes": 20480,
+      "license": "Apache-2.0",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/openssl/openssl"
+      }
+    },
+    {
+      "name": "curl-CVE-2023-38545",
+      "description": "CVE-2023-38545 (CWE-122) in do_SOCKS5: A hostname longer than 255 bytes switches do_SOCKS5() to local resolution, but a slow handshake re-enters the state machine with the switch lost and the full name is copied into the handshake buffer.",
+      "source": "https://github.com/curl/curl.git, vulnerable commit 09e25b9d94f4106eac8ca3a43b221bdc66f405e4, fixed commit fb4415d8aee6c1045be932a34fe6107c2f5ed147; sha256 over git archive --format=tar <vulnerable commit> of the translation units lib/socks.c",
+      "sha256": "ea629f60b1a8440e1ed90f78d1af8ceaa98ba5e445d28ca089d7e29398f790b5",
+      "sizeBytes": 51200,
+      "license": "curl",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/curl/curl"
+      }
+    },
+    {
+      "name": "libpng-CVE-2018-13785",
+      "description": "CVE-2018-13785 (CWE-190) in png_check_chunk_length: row_factor is computed in 32-bit arithmetic from width, channels and bit depth; it wraps (to zero on some inputs, then divides by it).",
+      "source": "https://github.com/pnggroup/libpng.git, vulnerable commit a74aa9a0028a8e746ec5646a3d3ee1c659f0af8a, fixed commit 8a05766cb74af05c04c53e6c9d60c13fc4d59bf2; sha256 over git archive --format=tar <vulnerable commit> of the translation units pngrutil.c",
+      "sha256": "4f3ffd43a897228e3309d996633b220a98e76fc2dfe1dc06c7c6894eb5acffc9",
+      "sizeBytes": 153600,
+      "license": "Libpng",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/pnggroup/libpng"
+      }
+    },
+    {
+      "name": "cjson-CVE-2023-50471",
+      "description": "CVE-2023-50471 (CWE-476) in cJSON_InsertItemInArray: cJSON_InsertItemInArray() dereferences newitem without checking it for NULL.",
+      "source": "https://github.com/DaveGamble/cJSON.git, vulnerable commit cb8693b058ba302f4829ec6d03f609ac6f848546, fixed commit 60ff122ef5862d04b39b150541459e7f5e35add8; sha256 over git archive --format=tar <vulnerable commit> of the translation units cJSON.c",
+      "sha256": "cc8d33e71ffcf6c7340dd82be5d07749822d82ec2749e527a3f871c9a7c9aed9",
+      "sizeBytes": 81920,
+      "license": "MIT",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/DaveGamble/cJSON"
+      }
+    },
+    {
+      "name": "cjson-CVE-2023-50472",
+      "description": "CVE-2023-50472 (CWE-476) in cJSON_SetValuestring: cJSON_SetValuestring() dereferences object, and later its valuestring, without checking either for NULL.",
+      "source": "https://github.com/DaveGamble/cJSON.git, vulnerable commit cb8693b058ba302f4829ec6d03f609ac6f848546, fixed commit 60ff122ef5862d04b39b150541459e7f5e35add8; sha256 over git archive --format=tar <vulnerable commit> of the translation units cJSON.c",
+      "sha256": "cc8d33e71ffcf6c7340dd82be5d07749822d82ec2749e527a3f871c9a7c9aed9",
+      "sizeBytes": 81920,
+      "license": "MIT",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/DaveGamble/cJSON"
+      }
+    },
+    {
+      "name": "libtiff-CVE-2022-3970",
+      "description": "CVE-2022-3970 (CWE-190) in TIFFReadRGBATileExt: The row offsets passed to memmove() and _TIFFmemset() are computed in 32-bit unsigned arithmetic and wrap for tiles over 2 GB.",
+      "source": "https://gitlab.com/libtiff/libtiff.git, vulnerable commit ddef030d3d19719f7902fed69f03d8a3bbd70bc8, fixed commit 227500897dfb07fb7d27f7aa570050e62617e3be; sha256 over git archive --format=tar <vulnerable commit> of the translation units libtiff/tif_getimage.c",
+      "sha256": "2de57ac042d45ae9e99ca759709b6e12808a5289e4686625f3acaae54437a2a0",
+      "sizeBytes": 92160,
+      "license": "libtiff",
+      "storage": {
+        "kind": "repository",
+        "location": "https://gitlab.com/libtiff/libtiff"
+      }
+    },
+    {
+      "name": "stb-CVE-2021-42716",
+      "description": "CVE-2021-42716 (CWE-120) in stbi__pnm_load: stbi__pnm_load() converts a 16-bit PGM image with the 8-bit stbi__convert_format(), which reads and writes past the buffers sized for the image.",
+      "source": "https://github.com/nothings/stb.git, vulnerable commit 8b5f1f37b5b75829fc72d38e7b5d4bcbf8a26d55, fixed commit 2a02ff76b5f4d2a0b01f0eee289c47e0901c49b6; sha256 over git archive --format=tar <vulnerable commit> of the translation units stb_image_impl.c",
+      "sha256": "8b66d4030e0e9402d399b6dba63701a4bcb0012382d4eaff8f39e4eb9091704d",
+      "sizeBytes": 4802560,
+      "license": "MIT OR Unlicense",
+      "storage": {
+        "kind": "repository",
+        "location": "https://github.com/nothings/stb"
+      }
+    }
+  ]
+}
