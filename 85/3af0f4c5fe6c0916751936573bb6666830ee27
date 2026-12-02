@@ -1,0 +1,44 @@
+plans/blint-memsafe-overview.md
+  s_4103536ba0bfe0::t_3e89cc2535fac0 119-122
+  s_4103536ba0bfe0::t_627862266ef661 28,117
+  s_4103536ba0bfe0::t_553ce97ded8d21 1-27,29-62,64-74,76-116,118,123-144
+  s_4103536ba0bfe0::t_2625923c840fed 63,75
+plans/decisions/0006-blint-memsafe-precision-first.md
+  s_4103536ba0bfe0::t_47ceedefe90583 1-21
+plans/decisions/0005-blint-structured-decoder.md
+  s_4103536ba0bfe0::t_49efdea4f9706d 1-32
+plans/blint-memsafe-facts.md
+  s_4103536ba0bfe0::t_ce3aa671bf290c 47
+  s_4103536ba0bfe0::t_89f7195d9b86ff 1-29,31-46,48-88
+  s_4103536ba0bfe0::t_4071689aad9225 30
+plans/blint-memsafe-formats.md
+  s_4103536ba0bfe0::t_3e89cc2535fac0 30
+  s_4103536ba0bfe0::t_176febaf49f341 1-29,31-53
+plans/blint-memsafe-evaluation.md
+  s_4103536ba0bfe0::t_724621f0a5eee0 1-59
+plans/blint-memsafe-detectors.md
+  s_4103536ba0bfe0::t_5413ff9fd250e6 1-87
+plans/blint-memsafe-foundation.md
+  s_4103536ba0bfe0::t_f2af31d981af84 1-16,18-77
+  s_4103536ba0bfe0::t_ce3aa671bf290c 17
+plans/blint-memsafe-engine.md
+  s_4103536ba0bfe0::t_9ce266a4ec0c88 1-72
+plans/blint-memsafe.corpus.json
+  s_4103536ba0bfe0::t_674204f576daec 1-208
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "853af0f4c5fe6c0916751936573bb6666830ee27",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
