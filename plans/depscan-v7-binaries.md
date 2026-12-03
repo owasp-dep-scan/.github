@@ -52,7 +52,7 @@ Read firmware BOMs from cdxgen (`-t firmware`, planned for 13.9.0 with the romi 
 ## Risks and open questions
 
 - blintdb images are large (6 to 78 GB). D3 must work without them, with the blintdb layer recorded as not assessed, and the documentation must say which images help which targets.
-- Link closure on an image needs the image unpacked to disk, which costs space and time. It runs under the `deep` profile only, unless the user asks for it.
+- Link closure on an image needs the image unpacked to disk, which costs space and time. It runs under the `research` profile only, unless the user asks for it (the `deep` profile was removed in [dep-scan#716](https://github.com/owasp-dep-scan/dep-scan/pull/716)).
 
 ## Outcome
 

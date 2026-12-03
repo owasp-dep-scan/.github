@@ -50,7 +50,7 @@ Extend the existing CSAF generator (`analysis_lib/vex/`): build `product_tree` f
 
 Tracked in [dep-scan#646](https://github.com/owasp-dep-scan/dep-scan/issues/646).
 
-Run `cdx-validate -b cisa,cra,scvs -r json` on the input BOM and on dep-scan's VDR, and add the part that needs vulnerability data: the record of exploitable vulnerabilities and how each was handled (from findings and triage decisions). Write JSON, Markdown and SARIF, each opening with a sentence saying the output is evidence for an assessment, not a certificate. Done when a corpus scan produces a compliance report with all three benchmarks and the vulnerability section.
+Run `cdx-validate -b cisa,cra,scvs -r json` on the input BOM and on dep-scan's VDR, and add the part that needs vulnerability data: the record of exploitable vulnerabilities and how each was handled (from findings and triage decisions). Write JSON, Markdown and SARIF, each opening with a sentence saying the output is evidence for an assessment, not a certificate. When cdxgen adds a benchmark for the CBOM minimum elements that CISA is to publish under Executive Order 14412, `depscan compliance` runs it on the scan's CBOM ([depscan-v7-crypto.md](depscan-v7-crypto.md) D6), and reports it as not assessed until then. Done when a corpus scan produces a compliance report with all three benchmarks and the vulnerability section.
 
 ### D4. Signing and verification
 

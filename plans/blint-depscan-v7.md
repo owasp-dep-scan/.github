@@ -46,6 +46,7 @@ Remove the unused `oras` dependency, check the 52 unreleased commits, and releas
 ## Risks and open questions
 
 - Publishing missing blintdb images needs the blint-db builders to run for those platforms; if a platform cannot be built soon, change its default to a smaller image that exists and say so in the release notes.
+- [depscan-v7-crypto.md](depscan-v7-crypto.md) D5 needs the signature algorithm of each signed binary, installer and package (Authenticode, Mach-O code signatures, APK signature schemes) and the crypto libraries a binary imports (libcrypto, CNG, CommonCrypto), so a binary's signing key can be listed in the post-quantum migration view and native code is not reported as free of crypto. blint has no issue for this yet; it is not a v7.0.0 blocker.
 
 ## Outcome
 
