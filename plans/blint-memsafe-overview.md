@@ -44,7 +44,7 @@ Out of scope: dynamic analysis, fuzzing and symbolic execution; decompilation; a
 
 ```
 parse (LIEF, wasm-tools)  ->  discover functions (symbols, unwind, .pdata, prologues)
-   ->  decode instructions (nyxstone, parsed into blint's own operand model)
+   ->  decode instructions (nyxstone fork, into blint's own operand model)
    ->  CFG per function (per-architecture terminators, delay slots, jump tables)
    ->  name calls (PLT and .plt.sec, stubs, IAT, delay imports, blintdb for static code)
    ->  engine: regions + offsets, bounded value sets, frame objects, API summaries,
@@ -53,7 +53,7 @@ parse (LIEF, wasm-tools)  ->  discover functions (symbols, unwind, .pdata, prolo
    ->  findings and facts in JSON, SARIF and blint.api; debug info adds source lines when present
 ```
 
-nyxstone stays the only decoder; blint parses its output into an operand model and adds no runtime dependency ([decisions/0005](decisions/0005-blint-structured-decoder.md)). The rules for what a detector may report are in [decisions/0006](decisions/0006-blint-memsafe-precision-first.md).
+nyxstone stays the only decoder, through the AppThreat fork published as `appthreat-nyxstone`, which returns structured instructions and ships wheels; blint's operand model is filled from that result, with its text parsers kept as the fallback for upstream nyxstone ([decisions/0005](decisions/0005-blint-structured-decoder.md)). The rules for what a detector may report are in [decisions/0006](decisions/0006-blint-memsafe-precision-first.md).
 
 ## The plans
 
