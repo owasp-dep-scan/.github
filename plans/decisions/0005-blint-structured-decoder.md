@@ -1,6 +1,6 @@
 # 0005. An operand model over nyxstone for blint's memory-safety analysis
 
-Status: accepted, 2026-12-03. Plans: [blint-memsafe-overview.md](../blint-memsafe-overview.md), [blint-memsafe-foundation.md](../blint-memsafe-foundation.md).
+Status: accepted, 2026-12-03; amended the same day to name the AppThreat fork of nyxstone as the decoder (see Amendment). Plans: [blint-memsafe-overview.md](../blint-memsafe-overview.md), [blint-memsafe-foundation.md](../blint-memsafe-foundation.md).
 
 ## Context
 
@@ -25,3 +25,13 @@ capstone, pypcode and pyvex are not runtime dependencies of blint, are not in an
 ## Consequences
 
 blint owns the parsers and the semantics tables, which is more code than calling a library, and every new instruction set or extension is a table to write. In exchange there is one decoder, one view of each function, no new native dependency in the binaries and containers, and a coverage report that says exactly which instruction forms the analysis understands. The `pip install blint[extended]` instruction in the README, which names an extra that `pyproject.toml` does not define, is fixed separately from this decision.
+
+## Amendment: the AppThreat fork of nyxstone
+
+A spike built a fork of nyxstone that keeps the `llvm::MCInst` upstream discards after printing and returns it as a structured instruction: the opcode, the flags from `MCInstrDesc` and `MCInstrAnalysis`, typed operands, registers read and written with implicit ones and their families, branch targets, the ARM condition and IT position, delay slots, and memory accesses decomposed per architecture. Over 3.1 million corpus instructions on six architecture families, 16 stayed incomplete, and branch, `adrp`, `adr` and `auipc` targets matched `llvm-objdump` on every instruction checked. The same fork builds wheels with LLVM linked statically for Linux (glibc and musl), macOS and Windows, which removes the LLVM build steps from seven blint workflows and gives blint disassembly on Windows for the first time. Upstream has one active maintainer and has not merged large outside pull requests, so the structured API cannot wait for an upstream release.
+
+nyxstone remains blint's only decoder, and the decoder blint depends on is the fork at `AppThreat/nyxstone`. It is published on PyPI as `appthreat-nyxstone` and keeps the import name `nyxstone`, so blint changes one dependency line and no import; the fork replaces upstream `nyxstone` in blint's dependency tree and the two are not installed together. The Python binding uses nanobind and is built against the stable ABI, so one wheel per platform covers every CPython from 3.12 on; CPython 3.10 and 3.11, which blint still supports, get version-specific wheels. The fork links LLVM 18, the version blint ships today, until a separate change moves it.
+
+The operand model in `blint/lib/memsafe/isa/` stays as the interface the analyses read. Once the wheels are published it is filled from the structured result, and the text parsers stay only as the fallback for an installation that still has upstream `nyxstone`, until that fallback is removed. Small, generic parts of the fork, such as the musl `PAGE_SIZE` rename and the architecture-neutral structured result, are offered upstream when convenient. AppThreat owns the check against each new LLVM major release, which the spike put at half a day to a day for the structured decoder.
+
+Everything else in this decision stands: capstone, pypcode and pyvex stay test oracles only, and adding any other decoder still needs a new decision.
