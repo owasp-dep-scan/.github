@@ -44,7 +44,7 @@ Out of scope: dynamic analysis, fuzzing and symbolic execution; decompilation; a
 
 ```
 parse (LIEF, wasm-tools)  ->  discover functions (symbols, unwind, .pdata, prologues)
-   ->  decode instructions (capstone, structured operands; nyxstone stays for listings)
+   ->  decode instructions (nyxstone, parsed into blint's own operand model)
    ->  CFG per function (per-architecture terminators, delay slots, jump tables)
    ->  name calls (PLT and .plt.sec, stubs, IAT, delay imports, blintdb for static code)
    ->  engine: regions + offsets, bounded value sets, frame objects, API summaries,
@@ -53,7 +53,7 @@ parse (LIEF, wasm-tools)  ->  discover functions (symbols, unwind, .pdata, prolo
    ->  findings and facts in JSON, SARIF and blint.api; debug info adds source lines when present
 ```
 
-The structured decoder is the one new dependency ([decisions/0005](decisions/0005-blint-structured-decoder.md)). The rules for what a detector may report are in [decisions/0006](decisions/0006-blint-memsafe-precision-first.md).
+nyxstone stays the only decoder; blint parses its output into an operand model and adds no runtime dependency ([decisions/0005](decisions/0005-blint-structured-decoder.md)). The rules for what a detector may report are in [decisions/0006](decisions/0006-blint-memsafe-precision-first.md).
 
 ## The plans
 
@@ -126,14 +126,14 @@ Scores come from one scorer for all tiers. It maps a finding's address to source
 ## Risks and open questions
 
 - **Optimised code moves and deletes defects.** At clang `-O2` about a third of the hand-written labels have no instruction at all (clang removed a dead `malloc`, `memset` and mismatched `free`), against an eighth at GCC `-O2`. The truth marks them absent rather than missed, and recall is reported per optimisation level.
-- **Text and structure disagree.** Two decoders (nyxstone for listings, capstone for the engine) can disagree on instruction boundaries in data-in-code regions. The engine uses capstone throughout a function and records a decoder disagreement as not assessed.
+- **The text parsers miss a form.** blint's parsers may not understand a rare encoding (newer AArch64 extensions, RISC-V vendor extensions). A function with an instruction that is not parsed is not assessed, and the corpus report in foundation D1 lists every such form.
 - **Cost on large binaries.** Function-level budgets and a per-binary budget bound the work, and the evaluation plan measures that the budgets hold on large real binaries without timing runs.
 - **Statically linked, stripped code** has no import names, so API summaries do not apply until the library functions are identified (formats D3). Until then those binaries get facts and only the findings that need no API knowledge.
 - **Licences of corpus builds.** The full corpus is for local measurement and is not redistributed. The subset in blint's tests holds the project's own fixtures with the runtime pieces zig and Xcode link into them, as its README lists.
 
 ## Research behind these plans
 
-The four reports are kept with the working material for these plans and are summarised above. The sources that carried most weight: the cwe_checker module documentation (Fraunhofer FKIE); BinAbsInspector's technical notes (Tencent KeenLab); [SoK: The Art of War](https://sites.cs.ucsb.edu/~vigna/publications/2016_SP_angrSoK.pdf) (IEEE S&P 2016); [Arbiter](https://www.usenix.org/conference/usenixsecurity22/presentation/vadayath) (USENIX Security 2022); [Operation Mango](https://www.usenix.org/system/files/usenixsecurity24-gibbs.pdf) (USENIX Security 2024); [Analyzing Memory Accesses in x86 Executables](https://research.cs.wisc.edu/wpis/papers/cc04.pdf) (CC 2004); [BASICS](https://arxiv.org/abs/2511.19670) (Computers & Security 2025); glibc's [Source Fortification](https://sourceware.org/glibc/manual/latest/html_node/Source-Fortification.html); the [annobin and annocheck tests](https://sourceware.org/annobin/annobin.html/The-tests.html); the [BinSkim rules](https://github.com/microsoft/binskim/blob/main/docs/BinSkimRules.md); the Arm [SYSV ABI for AArch64](https://github.com/ARM-software/abi-aa/blob/main/sysvabi64/sysvabi64.rst) and [MemTag ABI](https://github.com/ARM-software/abi-aa/blob/main/memtagabielf64/memtagabielf64.rst); the [RISC-V ELF psABI](https://github.com/riscv-non-isa/riscv-elf-psabi-doc/blob/master/riscv-elf.adoc); Clang's [UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), [bounds safety](https://clang.llvm.org/docs/BoundsSafety/BoundsSafety.html) and [libc++ hardening](https://libcxx.llvm.org/Hardening.html) documentation; Apple's [Memory Integrity Enforcement](https://security.apple.com/blog/memory-integrity-enforcement/); and the capstone, pypcode and nyxstone repositories for the decoder choice.
+The four reports are kept with the working material for these plans and are summarised above. The sources that carried most weight: the cwe_checker module documentation (Fraunhofer FKIE); BinAbsInspector's technical notes (Tencent KeenLab); [SoK: The Art of War](https://sites.cs.ucsb.edu/~vigna/publications/2016_SP_angrSoK.pdf) (IEEE S&P 2016); [Arbiter](https://www.usenix.org/conference/usenixsecurity22/presentation/vadayath) (USENIX Security 2022); [Operation Mango](https://www.usenix.org/system/files/usenixsecurity24-gibbs.pdf) (USENIX Security 2024); [Analyzing Memory Accesses in x86 Executables](https://research.cs.wisc.edu/wpis/papers/cc04.pdf) (CC 2004); [BASICS](https://arxiv.org/abs/2511.19670) (Computers & Security 2025); glibc's [Source Fortification](https://sourceware.org/glibc/manual/latest/html_node/Source-Fortification.html); the [annobin and annocheck tests](https://sourceware.org/annobin/annobin.html/The-tests.html); the [BinSkim rules](https://github.com/microsoft/binskim/blob/main/docs/BinSkimRules.md); the Arm [SYSV ABI for AArch64](https://github.com/ARM-software/abi-aa/blob/main/sysvabi64/sysvabi64.rst) and [MemTag ABI](https://github.com/ARM-software/abi-aa/blob/main/memtagabielf64/memtagabielf64.rst); the [RISC-V ELF psABI](https://github.com/riscv-non-isa/riscv-elf-psabi-doc/blob/master/riscv-elf.adoc); Clang's [UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), [bounds safety](https://clang.llvm.org/docs/BoundsSafety/BoundsSafety.html) and [libc++ hardening](https://libcxx.llvm.org/Hardening.html) documentation; Apple's [Memory Integrity Enforcement](https://security.apple.com/blog/memory-integrity-enforcement/); and the nyxstone repository, with capstone and pypcode considered as test oracles.
 
 ## Changes to the plans
 
