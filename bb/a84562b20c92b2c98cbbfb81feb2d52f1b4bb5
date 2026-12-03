@@ -1,0 +1,23 @@
+plans/blint-memsafe-foundation.md
+  s_4103536ba0bfe0::t_57172a7cf95f10 30
+plans/decisions/0005-blint-structured-decoder.md
+  s_4103536ba0bfe0::t_57172a7cf95f10 3,28-37
+plans/blint-memsafe-overview.md
+  s_4103536ba0bfe0::t_57172a7cf95f10 47,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bba84562b20c92b2c98cbbfb81feb2d52f1b4bb5",
+  "prompts": {},
+  "sessions": {
+    "s_4103536ba0bfe0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5042ca09-950d-4459-9876-d8af3a8c84cf",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
