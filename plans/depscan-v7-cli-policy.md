@@ -25,6 +25,7 @@ depscan report <scan-dir>     render console, HTML, Markdown, SARIF or JSON from
 depscan explain <finding>     evidence and reasoning for one finding
 depscan query <scan-dir>      filter findings for scripts and agents
 depscan diff <old> <new>      new, fixed and changed findings between two scans
+depscan crypto [scan-dir]     post-quantum migration view of a saved scan (crypto plan D5)
 depscan fix <scan-dir>        remediation plan (agents plan D5)
 depscan triage                record a triage decision with a justification
 depscan vex | csaf            VEX or CSAF from a saved scan (compliance plan)
