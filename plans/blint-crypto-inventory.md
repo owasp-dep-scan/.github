@@ -99,10 +99,16 @@ For firmware with ciphers that carry no known constant, add a narrow structural 
 
 Done when the XTEA, TEA and a custom Feistel fixture in the D8 corpus are found without names, and when the hard negatives give nothing.
 
+### D11. Algorithms of the binary's own signatures
+
+Record the algorithms that sign the binary itself, as CBOM signature and certificate assets linked to the binary's component: the PE Authenticode signer's digest and public-key algorithm with its key size or curve, and the signature algorithms of the certificates the signature ships (blint records the digest and the signer's encryption algorithm today, without key size or curve); the Mach-O CodeDirectory hash types of every slice and the CMS signer's key algorithm; the APK signature schemes v1 (JAR), v2, v3, v3.1 and v4, read from the APK Signing Block with their signature algorithm identifiers and certificates (blint does not parse the signing block today); MSIX and AppX signatures; Linux kernel module signatures appended after the `~Module signature appended~` marker; and the .NET strong-name key size. Firmware capsule and UEFI image signatures follow blint#264. A signature whose algorithm cannot be read is recorded as present with the algorithm unknown, never guessed.
+
+Done when signed fixtures for each format (PE with RSA-2048, RSA-3072 and ECDSA P-256 signers, a Mach-O signed with SHA-1 and SHA-256 CodeDirectories, APKs signed with each scheme including an EC key, an MSIX package, and a kernel module signed with SHA-256 and SHA-512) report the expected algorithms, key sizes and curves as CBOM assets that validate with `cdx-validate`; and when an unsigned binary reports no signature asset.
+
 ## Order of work
 
 ```
-wave 0  D8 (corpus and scorer) | D1 (decoding) | D5 (libraries) | D7 from existing evidence (symbols, imports, current constants)
+wave 0  D8 (corpus and scorer) | D1 (decoding) | D5 (libraries) | D7 from existing evidence (symbols, imports, current constants) | D11 (signatures)
 wave 1  D2 (instruction evidence) | D3 (constants everywhere) | D6 (call sites, after foundation D4)
 wave 2  D4 (fingerprints, post-quantum) | D7 complete (certificates, keys, protocols, cdxgen merge)
 wave 3  D9 (misuse, after engine D2)
