@@ -15,7 +15,7 @@ The sibling projects already have these. cdxgen ships an agent plugin with 14 sk
 
 ## Scope
 
-The agent output contract, the MCP server, the agent plugin and its skills, remediation plans, evals and CI recipes, contributor-facing agent documentation, and the handoff to chennai. Human renderers are in [depscan-v7-reports-docs.md](depscan-v7-reports-docs.md).
+The agent output contract, the MCP server, the agent plugin and its skills, remediation plans, evals and CI recipes, contributor-facing agent documentation, and the handoff to chennai. The crypto MCP tool and the rewrite of the `depscan-crypto` skill are [depscan-v7-crypto.md](depscan-v7-crypto.md) D7. Human renderers are in [depscan-v7-reports-docs.md](depscan-v7-reports-docs.md).
 
 ## Approach
 
