@@ -118,7 +118,7 @@ An implementation agent takes one issue, reads its plan section, works on a bran
 | memory-safety findings with function, purl and fingerprint, and `--reuse-atom` on any atom (closed, ships in atom 4.0.4) | [atom#413](https://github.com/AppThreat/atom/issues/413), [atom#430](https://github.com/AppThreat/atom/pull/430) | memory-safety D1 |
 | memory-safety in rusi, golem and kosi | [cdxgen-plugins-bin#170](https://github.com/cdxgen/cdxgen-plugins-bin/issues/170), [cdxgen#4777](https://github.com/cdxgen/cdxgen/issues/4777) | memory-safety D4 |
 | structured crypto records from atom, and correct Java and Python algorithm names in cdxgen | [atom#431](https://github.com/AppThreat/atom/issues/431), [cdxgen#4921](https://github.com/cdxgen/cdxgen/issues/4921) | crypto D1, D3 |
-| NIST IR 8547 classes on CycloneDX 1.7 components, CNSA 2.0 and 1.0 status and rules, and the other crypto needs listed in the crypto plan | cdxgen, chen, atom and blint, not filed | crypto D2, D5 |
+| NIST IR 8547 classes on CycloneDX 1.7 components, CNSA 2.0 and 1.0 status and rules, and the other crypto needs listed in the crypto plan | filed 2026-12-03: cdxgen#4950 to #4957, cdxgen-plugins-bin#259 to #261, atom#438, chen#361; blint not filed | crypto D2, D5 |
 | SPDX input in `cdx-convert` | [cdxgen#4807](https://github.com/cdxgen/cdxgen/issues/4807) | compliance D5 |
 | firmware SBOMs | [cdxgen#4620](https://github.com/cdxgen/cdxgen/issues/4620), [blint#264](https://github.com/owasp-dep-scan/blint/issues/264) | binaries D5 |
 | R8 mapping for Android bytecode | [atom#360](https://github.com/AppThreat/atom/issues/360) | mobile D4 |
