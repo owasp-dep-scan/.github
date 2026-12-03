@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Epic | to be created |
+| Epic | https://github.com/owasp-dep-scan/blint/issues/345 |
 | Owner | @prabhu |
 | AI use | Auto |
 | Corpus | a cryptography tier built under D8, beside [blint-memsafe.corpus.json](blint-memsafe.corpus.json) |
