@@ -71,6 +71,30 @@ Connect memory-safety findings to the rest of the report in two directions. When
 
 Merged on 2026-11-20 ([dep-scan#619](https://github.com/owasp-dep-scan/dep-scan/issues/619) closed). The C and C++ fixtures and negative controls moved to D1, and the CI gate to [depscan-v7-quality-release.md](depscan-v7-quality-release.md) D2. The finding fingerprint (`dsf1`, [dep-scan#664](https://github.com/owasp-dep-scan/dep-scan/pull/664)) already leaves out line numbers, so no separate memory-safety fingerprint is needed. [atom#413](https://github.com/AppThreat/atom/issues/413) stays an upstream link for D1.
 
+### D8. Memory-safety findings from binaries
+
+Tracked in [dep-scan#766](https://github.com/owasp-dep-scan/dep-scan/issues/766).
+
+blint's memory-safety pipeline (decision [0006](decisions/0006-blint-memsafe-precision-first.md), epic [blint#291](https://github.com/owasp-dep-scan/blint/issues/291)) writes `<name>-memory-safety.json` and SARIF with integer CWEs, a `trace` and a per-function coverage record, but D1 to D6 never read it, and D5 covers only hardening. Add a blint memory-safety adapter and converter in the analyzer registry ([depscan-analyzers.md](depscan-analyzers.md) D1): findings in the `memory-safety` category with producer `blint`, its fingerprint kept as evidence beside `dsf1`, and the coverage record mapped to not-assessed entries per binary (an architecture blint does not model, a function it skipped, a budget cut). A run whose `rules_run` is empty is not assessed, never clean; on blint main today the rule registry is empty, so this is the state until blint 4.2.0 ships its first default rules. Done when a blint fixture with a registered test rule yields a `memory-safety` finding with producer `blint` and its fingerprint, an ARM32 binary yields a not-assessed entry, and a run with an empty registry yields no finding and a not-assessed entry.
+
+### D9. Binaries attributed to the packages that installed them
+
+Tracked in [dep-scan#767](https://github.com/owasp-dep-scan/dep-scan/issues/767).
+
+The blint adapter reconciles binaries with BOM components by file name, which misses most native code inside dependencies: `node_modules/@napi-rs/nice-linux-x64-gnu/nice.linux-x64-gnu.node`, `site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so`, and Go and Rust static binaries. Attribute each binary to the installed package whose directory contains it, using cdxgen's occurrences and package install paths, so hardening (D5) and binary memory-safety findings (D8) carry the package's purl. Done when the N-API and numpy cases attribute to their packages and a binary outside any package stays attributed to the application.
+
+### D10. A defect in a library's source linked to the same library shipped as a binary
+
+Tracked in [dep-scan#768](https://github.com/owasp-dep-scan/dep-scan/issues/768).
+
+When atom reports a defect in the source of library X (vendored or a dependency, with `purl` and `function`) and the scan also contains `libX.so` (from an OS package, blint's identification or D9), link the two: the finding gains Presence `likely` with the binary as evidence when the function's symbol is in the binary's symbol table, and a "binary not assessed" caveat otherwise. This needs blint's memory-safety output to carry the component it reconciled and function names that compare with atom's. Done when a fixture that ships zlib source with an atom finding and the same zlib as a shared library shows one linked pair, and a stripped build shows the caveat.
+
+### D11. Memory-safety posture per component
+
+Tracked in [dep-scan#769](https://github.com/owasp-dep-scan/dep-scan/issues/769).
+
+The view that answers "where is our memory-unsafe code and what protects it", per component and for the whole scan, as a table of facts with evidence paths and never a score ([decision 0008](decisions/0008-depscan-analyzers.md) point 7): the language mix (lines in C, C++, assembly, Fortran, Zig, CUDA and Objective-C beside the safe language, from cdxgen), native code inside the package (Python extension modules and GPU device code, from cdxgen), the unsafe boundary counts from D3 (including .NET, Python, Swift and JVM bytecode boundaries once their producers report them), defect findings by producer and confidence (D1, D4, D8), hardening coverage and sanitizer or debug runtimes from blint, fuzzing evidence (harnesses in the tree and OSS-Fuzz membership, from cdxgen), and an explicit not-assessed list (a language no producer reads, device code, a binary on an architecture blint does not model). `depscan report --level 2` and the HTML report show it, the MCP server serves it bounded, and `depscan report --format json` exports the facts a vendor needs for a memory-safety roadmap of the kind CISA's [Product Security Bad Practices](https://www.cisa.gov/resources-tools/resources/product-security-bad-practices) asks for. Done when a polyglot fixture shows each fact with its producer, a Zig file appears as "no analyzer", and a Python package with a C extension shows both language shares and its native files.
+
 ## Upstream work that changes this plan
 
 These issues were opened after the plan was written. Each one changes what dep-scan receives from atom or the plugins, so the deliverable it names is checked against the issue's state before it starts.
@@ -86,6 +110,26 @@ These issues were opened after the plan was written. Each one changes what dep-s
 | [atom#413](https://github.com/AppThreat/atom/issues/413) (closed, ships in atom 4.0.4) | function, purl and a line-free fingerprint per finding, published schemas, and `--reuse-atom` on an atom any command built | D1: schema check, purl and fingerprint, and one atom build instead of two |
 | [cdxgen-plugins-bin#171](https://github.com/cdxgen/cdxgen-plugins-bin/issues/171) | the shared finding contract, SARIF golden files and the scorer for rusi, golem and kosi | D4 adapters; quality D2 reuses the scorer instead of writing a second one |
 | [cdxgen-plugins-bin#173](https://github.com/cdxgen/cdxgen-plugins-bin/issues/173), [#179](https://github.com/cdxgen/cdxgen-plugins-bin/issues/179), [#185](https://github.com/cdxgen/cdxgen-plugins-bin/issues/185) | the first memory-safety findings and SARIF from rusi, golem and kosi | D4 can start when any one of them is released |
+
+On 2026-12-06 AI agents checked what actually reaches dep-scan. Most of the work above is merged but not released in the toolchain dep-scan installs: dep-scan's image pins cdxgen 13.9.0, which bundles atom 4.0.2, so `--reuse-atom`, `--memory-api-profiles`, system-header filtering and the per-finding `function`, `purl` and `fingerprint` are not available until cdxgen 13.10.0 bundles atom 4.0.6; the rusi, golem and kosi `*-MS-*` rules and the shared contract ([cdxgen-plugins-bin#171](https://github.com/cdxgen/cdxgen-plugins-bin/issues/171), closed) are on cdxgen-plugins-bin main as 4.5.0 but in no release; [cdxgen#4777](https://github.com/cdxgen/cdxgen/issues/4777) is merged but unreleased; and blint's memory-safety rule registry is empty. atom, the plugins contract and blint also write three different finding shapes (`rule` with a string CWE and a 64-hex fingerprint, `ruleId` with an integer CWE and a 16-hex fingerprint, and `rule_id` with a `trace`). The issues below were filed from that check.
+
+| Upstream | What changes | Affects |
+| --- | --- | --- |
+| [cdxgen#4998](https://github.com/cdxgen/cdxgen/issues/4998) | cdxgen 13.10.0 released with atom 4.0.6 or later and cdxgen-plugins-bin 4.5.0 | D1, D4; the dep-scan image pin |
+| [atom#442](https://github.com/AppThreat/atom/issues/442) | atom writes the shared memory-safety finding contract | D1, D4 (one adapter shape, one fingerprint recipe) |
+| [chen#364](https://github.com/AppThreat/chen/issues/364) | CUDA device code that c2cpg skips is reported as `partial` in the parse report | D1 coverage, D11 |
+| [cdxgen-plugins-bin#281](https://github.com/cdxgen/cdxgen-plugins-bin/issues/281) | rusi lists the rules it skipped because the compiler backend cannot run on an untrusted project | D4 coverage |
+| [cdxgen#4999](https://github.com/cdxgen/cdxgen/issues/4999) | Python packages marked when they ship extension modules or GPU device code | D2, D9, D11 |
+| [cdxgen#5000](https://github.com/cdxgen/cdxgen/issues/5000) | language mix per component, and file kinds no analyzer reads | D11 |
+| [cdxgen#5001](https://github.com/cdxgen/cdxgen/issues/5001) | fuzzing evidence per component | D11 |
+| [dosai#172](https://github.com/owasp-dep-scan/dosai/issues/172) | .NET `unsafe`, P/Invoke and `LibraryImport` inventory | D3, D11 |
+| [atom#443](https://github.com/AppThreat/atom/issues/443) | Python `ctypes` and `cffi` native boundaries tagged | D3, D11 |
+| [cdxgen#5002](https://github.com/cdxgen/cdxgen/issues/5002) | Swift unsafe-pointer inventory | D3, D11 |
+| [atom#444](https://github.com/AppThreat/atom/issues/444) | `native` methods, `Unsafe` and FFM calls in JVM bytecode dependencies | D3, D11 |
+| [blint#360](https://github.com/owasp-dep-scan/blint/issues/360) | GPU code objects in binaries reported as present and not assessed | D8, D11 |
+| [vulnerability-db#332](https://github.com/AppThreat/vulnerability-db/issues/332) | affected functions for C and C++ advisories derived from fix commits | D6, D10 |
+| [blint#319](https://github.com/owasp-dep-scan/blint/issues/319) to [blint#325](https://github.com/owasp-dep-scan/blint/issues/325), [blint#335](https://github.com/owasp-dep-scan/blint/issues/335) | blint's first default memory-safety rules and the dep-scan contract | D8 |
+| [cdxgen-plugins-bin#273](https://github.com/cdxgen/cdxgen-plugins-bin/issues/273) | runnable rows in the advisory arm of the plugins' scorer | D6 |
 
 ## Risks and open questions
 
