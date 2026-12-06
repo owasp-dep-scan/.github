@@ -1,0 +1,43 @@
+plans/depscan-analyzers.md
+  s_7318da1b9edd46::t_29193fffce54c9 1-4,6-33,35-39,41-45,47-51,53-57,59-63,65-69,71-75,77-81,83-87,89-93,95-99,101-107,111-125
+  s_7318da1b9edd46::t_7e64cc7cc5be53 5,34,40,46,52,58,64,70,76,82,88,94,100,108-110
+plans/blint-depscan-v7.md
+  s_7318da1b9edd46::t_8cf4ba2aeac3dd 46-47,49-53,55-59,61-63
+  s_7318da1b9edd46::t_8ea646c65f5de9 48,54,60
+plans/decisions/0008-depscan-analyzers.md
+  s_7318da1b9edd46::t_58fdc171983028 1-23
+plans/depscan-v7-crypto.md
+  s_7318da1b9edd46::t_59f21b5f088ba0 195
+  s_7318da1b9edd46::t_5294ad08d8d0e2 191
+  s_7318da1b9edd46::t_76630b4601d633 132-133,135-139,141-145,147,149
+  s_7318da1b9edd46::t_08574f9d3e58a1 134,140,146,148,178-190
+plans/depscan-isolation.md
+  s_7318da1b9edd46::t_f3889e3e5d1dd4 1-4,6-37,39-43,45-49,51-55,57-61,63-67,69-73,75-81,96-113
+  s_7318da1b9edd46::t_3553825498e5eb 5,38,44,50,56,62,68,74,82-95
+plans/depscan-hardware-isolation.md
+  s_7318da1b9edd46::t_d55f8151d47104 1-4,6-35,37-41,43-47,49-53,55-59,61-68,80-96
+  s_7318da1b9edd46::t_141f6de7f11e8f 5,36,42,48,54,60,69-79
+plans/depscan-v7-overview.md
+  s_7318da1b9edd46::t_543b41cbbe1148 146
+  s_7318da1b9edd46::t_dbc5c02f84a9f8 70-72
+plans/depscan-v7-memory-safety.md
+  s_7318da1b9edd46::t_50dac0907ca7a3 114-117,131-133
+  s_7318da1b9edd46::t_748292b6998a35 74-75,77-81,83-87,89-93,95-97
+  s_7318da1b9edd46::t_b9d3707aa6475d 76,82,88,94,118-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "88993a391017f049a141ae5606586ec5bdbe5b07",
+  "prompts": {},
+  "sessions": {
+    "s_7318da1b9edd46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec4cd02e-10f8-411b-a4d1-40ff6af5049b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
