@@ -43,6 +43,24 @@ Tracked in [blint#274](https://github.com/owasp-dep-scan/blint/issues/274).
 
 Remove the unused `oras` dependency, check the 52 unreleased commits, and release 4.1.0 to PyPI, Homebrew and the container images, with D1 to D3 included. Done when the release is published and dep-scan's foundation plan D7 can pin it.
 
+### D5. GPU code objects and CUDA and ROCm runtime versions
+
+Tracked in [blint#360](https://github.com/owasp-dep-scan/blint/issues/360). Added on 2026-12-06 for dep-scan's memory-safety and hardware isolation analyzers.
+
+ML wheels and containers ship most of their native code as CUDA and ROCm libraries (`libtorch_cuda.so`, cupy), with `.nv_fatbin` and `__nv_relfatbin` sections holding cubin and PTX, `EM_CUDA` and `EM_AMDGPU` objects, clang offload bundles, and SPIR-V in OpenCL, oneAPI and Vulkan payloads. blint does not recognise any of them, and its `has_gpu_call` flag is a substring test that matches ordinary host code. Report GPU code objects as nested components with their target architecture (sm_XX, gfx target) and size, the CUDA or HIP runtime version from `libcudart` and `libamdhip64`, and a binary-level `device-code` not-assessed reason in the memory-safety coverage record; narrow or replace `has_gpu_call`. Defect analysis of device code is out of scope. Done when a PyTorch CUDA wheel's `libtorch_cuda.so` and a ROCm build report their code objects, architectures and runtime version, and a plain x86-64 library reports none.
+
+### D6. Linux kernel modules and kernel images
+
+Tracked in [blint#361](https://github.com/owasp-dep-scan/blint/issues/361). Added on 2026-12-06 for dep-scan's isolation analyzer.
+
+`.ko` files in images and hosts (out-of-tree GPU, storage and security drivers) carry `.modinfo` with `vermagic`, `version`, `srcversion` and `license`, and an appended module signature. Report a component per module with its name, version, the kernel release it was built for and whether it is signed, the Linux counterpart of blint's Windows driver coverage. Done when the NVIDIA open kernel module and an in-tree module from a distro package are reported with name, version, vermagic and signature state.
+
+### D7. Container runtime binaries with versions
+
+Tracked in [blint#362](https://github.com/owasp-dep-scan/blint/issues/362). Added on 2026-12-06 for dep-scan's isolation analyzer.
+
+Go build info names runc, containerd, `containerd-shim-runc-v2`, `nvidia-container-runtime`, `nvidia-ctk` and kubelet, but distro and vendor builds often report the main module version as `(devel)`, with the real version only in `-X main.version` strings; crun, conmon, `nvidia-container-cli` and `libnvidia-container.so` are C and have no banner rules. Without a version, runtime advisories cannot match a static runc in `/usr/local/bin`, a Kubernetes node image or a k3s or RKE2 bundle. Done when static runc 1.1.11 from the GitHub release, Debian's runc, crun 1.14 and `libnvidia-container` 1.16.1 each yield a component whose purl matches vulnerability-db's rows for CVE-2024-21626 and CVE-2024-0132.
+
 ## Risks and open questions
 
 - Publishing missing blintdb images needs the blint-db builders to run for those platforms; if a platform cannot be built soon, change its default to a smaller image that exists and say so in the release notes.
