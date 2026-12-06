@@ -20,4 +20,6 @@ The new analyzers also describe things that are not packages. A finding about a 
 
 ## Consequences
 
+For 7.0.0 the maintainer chose the memory-safety analyzer, post-quantum readiness and crypto reachability (2026-12-06). Points 1, 2, 3, 5 and 7 apply to them and land for the release. Point 4 (settings as evidence), point 6 (tenancy) and the host target in the analyzers plan serve the isolation and hardware-isolation analyzers, which come after it.
+
 The registry is a refactor of code that works, so it is done behind tests that compare the manifest, findings and `evidence.db` of the existing corpus before and after, and it lands before the new analyzers rather than alongside them. The new category moves the finding schema to `finding:4`. Host and hardware scans read sensitive machine data, so the identity rule in point 3 and the existing rule that only the manifest's `inputs` may carry a hostname are tested, not only documented. Some analyzers will be visible as `not-assessed` or `not-applicable` for a long time, which is the honest state until their producers ship.
