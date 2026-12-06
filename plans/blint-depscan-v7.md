@@ -61,6 +61,10 @@ Tracked in [blint#362](https://github.com/owasp-dep-scan/blint/issues/362). Adde
 
 Go build info names runc, containerd, `containerd-shim-runc-v2`, `nvidia-container-runtime`, `nvidia-ctk` and kubelet, but distro and vendor builds often report the main module version as `(devel)`, with the real version only in `-X main.version` strings; crun, conmon, `nvidia-container-cli` and `libnvidia-container.so` are C and have no banner rules. Without a version, runtime advisories cannot match a static runc in `/usr/local/bin`, a Kubernetes node image or a k3s or RKE2 bundle. Done when static runc 1.1.11 from the GitHub release, Debian's runc, crun 1.14 and `libnvidia-container` 1.16.1 each yield a component whose purl matches vulnerability-db's rows for CVE-2024-21626 and CVE-2024-0132.
 
+## Order for 7.0.0
+
+D5 feeds the memory-safety posture view and stays in 7.0.0. D6 and D7 feed the isolation analyzers, which the maintainer left for after 7.0.0 on 2026-12-06; [blint#361](https://github.com/owasp-dep-scan/blint/issues/361) and [blint#362](https://github.com/owasp-dep-scan/blint/issues/362) are Horizon Later with no milestone.
+
 ## Risks and open questions
 
 - Publishing missing blintdb images needs the blint-db builders to run for those platforms; if a platform cannot be built soon, change its default to a smaller image that exists and say so in the release notes.

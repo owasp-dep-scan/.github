@@ -39,7 +39,7 @@ Add `analysis_lib/analyzers` with a frozen `AnalyzerSpec` per analyzer (fields a
 
 Tracked in [dep-scan#743](https://github.com/owasp-dep-scan/dep-scan/issues/743).
 
-Publish the category enum once, as `$defs/category` in `depscan-finding.schema.json`, and make the decisions, focus, query, MCP and corpus schemas and the fingerprint vectors refer to it. Python reads the tuple from the schema; `html_report.CATEGORY_ORDER` and the SARIF help dictionaries come from the registry's `docs` entries. Add the `isolation` category from decision 0008, with its `isolation.boundary` and `isolation.kind` properties, documentation in `results/finding-categories.mdx`, SARIF help, and a focus rule row that keeps isolation findings out of the focus set unless they are graded `high` or above. Move the finding schema to `finding:4` together with D3 to D5. Done when `grep` finds no literal copy of the enum outside the schema, a test fails if one is added, and an `isolation` finding round-trips through JSON, SARIF, Markdown, HTML and the MCP `list_findings` tool.
+Publish the category enum once, as `$defs/category` in `depscan-finding.schema.json`, and make the decisions, focus, query, MCP and corpus schemas and the fingerprint vectors refer to it. Python reads the tuple from the schema; `html_report.CATEGORY_ORDER` and the SARIF help dictionaries come from the registry's `docs` entries. Add the `isolation` category from decision 0008, with its `isolation.boundary` and `isolation.kind` properties, documentation in `results/finding-categories.mdx`, SARIF help, and a focus rule row that keeps isolation findings out of the focus set unless they are graded `high` or above. Move the finding schema to `finding:4` together with D3. Done when `grep` finds no literal copy of the enum outside the schema, a test fails if one is added, and an `isolation` finding round-trips through JSON, SARIF, Markdown, HTML and the MCP `list_findings` tool.
 
 ### D3. Findings and evidence about assets
 
@@ -110,6 +110,8 @@ The cdx-audit categories dep-scan runs become a table in the registry, per targe
 | `container-escape` and `hardware-isolation` audit packs | [cdxgen#4990](https://github.com/cdxgen/cdxgen/issues/4990), [cdxgen#4995](https://github.com/cdxgen/cdxgen/issues/4995) | D12 |
 
 ## Order of work
+
+**Scope for 7.0.0.** On 2026-12-06 the maintainer chose the memory-safety analyzer, post-quantum readiness and crypto reachability for 7.0.0, and left the isolation and hardware-isolation analyzers for later. The three chosen analyzers need D1, D2, D3, D7, D8, D10, D11 and D12. D4 (configuration evidence), D5 (target identity), D6 (the host target) and D9 (components that could not be assessed) serve the isolation and hardware-isolation analyzers and are Horizon Later with no milestone. D2 still adds the `isolation` category, so the finding schema changes once; D12 lands with the source-tree packs and the `crypto:cbom-security` row, and its host rows wait for D6.
 
 D1 first, alone, because everything else derives from it. D2 to D5 next, in one schema version. D6, D10 and D12 then make host targets possible. D7, D8, D9 and D11 can run in parallel with D6. The analyzer plans start their deliverables that need a new category, asset subjects or a host target after D2 to D6 land; the parts that read existing producers can start earlier.
 
