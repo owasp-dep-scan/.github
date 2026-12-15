@@ -1,0 +1,21 @@
+plans/depscan-v7-crypto.md
+  s_9d9e08d96824da::t_e250e7023a895d 52,158,162,174,180,236,250
+plans/depscan-v7-overview.md
+  s_9d9e08d96824da::t_70a6c9f4110bbe 144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f58166df239ddd5b9f3d19f8563a5635b43985f",
+  "prompts": {},
+  "sessions": {
+    "s_9d9e08d96824da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab850506-3024-42c7-b1ce-f424e3184f68",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Prabhu Subramanian <prabhu@appthreat.com>"
+    }
+  }
+}
