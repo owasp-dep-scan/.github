@@ -1,0 +1,29 @@
+plans/depscan-v7-foundation.md
+  s_06446557cc0487::t_861d5616c61158 56,58
+plans/depscan-v7-overview.md
+  s_06446557cc0487::t_5616ece44fdb3b 144
+  s_06446557cc0487::t_9210798eb4ae3a 124
+  s_06446557cc0487::t_4ec9b7448b6fa6 37,43-44
+plans/depscan-v7-findings.md
+  s_06446557cc0487::t_6fffc0161233c5 36
+plans/depscan-analyzers.md
+  s_06446557cc0487::t_c8f2ee49932fbd 36
+plans/depscan-v7-crypto.md
+  s_06446557cc0487::t_b166074e6b05a4 159-163,167-168,173,178-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "49a15c666bca0c889ef0b477245305cecf6f95c9",
+  "prompts": {},
+  "sessions": {
+    "s_06446557cc0487": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "sess_9226579a-4142-47e2-884e-62607e324de0",
+        "model": "GLM-5.3-Flash"
+      },
+      "human_author": "Team AppThreat <cloud@appthreat.com>"
+    }
+  }
+}
