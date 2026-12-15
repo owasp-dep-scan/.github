@@ -17,6 +17,7 @@ pip install owasp-depscan
 ## Getting involved
 
 - Ask questions and share ideas in [Discussions](https://github.com/owasp-dep-scan/dep-scan/discussions).
+- Labs, gap analyses, adversarial reviews and performance profiles help the project most. See [what helps the project most](https://github.com/owasp-dep-scan/.github/blob/main/CONTRIBUTING.md#what-helps-the-project-most) and the [lab format](https://github.com/cdxgen/.github/blob/main/labs/README.md).
 - Read the [contributing guide](https://github.com/owasp-dep-scan/.github/blob/main/CONTRIBUTING.md) before opening a pull request.
 - Report vulnerabilities privately, as described in each repository's security policy.
 
